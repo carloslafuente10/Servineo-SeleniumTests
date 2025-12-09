@@ -101,6 +101,9 @@ public class ServineoTests {
         assertTrue(inputDescripcion.isDisplayed());
         assertTrue(inputDescripcion.isEnabled());
 
+        String readonly = inputDescripcion.getAttribute("readonly");
+        assertTrue(readonly == null || readonly.isEmpty());
+
         // Categoría editable
         WebElement selectCategoria = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(
